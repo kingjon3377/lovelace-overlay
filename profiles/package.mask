@@ -71,3 +71,7 @@ dev-lang/aplus
 # recent versions of Debian and Ubuntu. Masked for removal.
 net-misc/rdist
 
+# Depends on Qt 5
+=app-text/collatinus-12.1
+=app-misc/mnemosyne-12.10.1
+
