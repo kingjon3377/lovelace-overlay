@@ -30,7 +30,7 @@ RDEPEND="${DEPEND}
 	dev-python/matplotlib[${PYTHON_USEDEP}]
 	dev-python/pillow[${PYTHON_USEDEP}]
 	dev-python/pyopengl[${PYTHON_USEDEP}]
-	>=dev-python/pyqtwebengine-6.5[${PYTHON_USEDEP}]
+	>=dev-python/pyqt6-webengine-6.5[${PYTHON_USEDEP}]
 	>=dev-python/webob-1.4.0[${PYTHON_USEDEP}]
 	latex? (
 		app-text/dvipng
