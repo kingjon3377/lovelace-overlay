@@ -1,0 +1,34 @@
+diff '--color=auto' -ru a/src/3rdparty/3rdparty.pro b/src/3rdparty/3rdparty.pro
+--- a/src/3rdparty/3rdparty.pro	2026-11-28 10:30:41.313278535 -0500
++++ b/src/3rdparty/3rdparty.pro	2026-11-28 10:30:00.544982768 -0500
+@@ -1,7 +1,6 @@
+ include (../../shared.pri)
+ TEMPLATE = subdirs
+ SUBDIRS = \
+-    stemmer \
+     legacy
+ 
+ 
+diff '--color=auto' -ru a/src/3rdparty/CMakeLists.txt b/src/3rdparty/CMakeLists.txt
+--- a/src/3rdparty/CMakeLists.txt	2026-11-28 10:30:41.313561547 -0500
++++ b/src/3rdparty/CMakeLists.txt	2026-11-28 10:30:00.482727616 -0500
+@@ -7,7 +7,6 @@
+ add_subdirectory(dxflib)
+ add_subdirectory(opennurbs)
+ add_subdirectory(spatialindexnavel)
+-add_subdirectory(stemmer)
+ 
+ IF(NOT BUILD_QT6)
+ 	add_subdirectory(qt-labs-qtscriptgenerator-5.5.0)
+diff '--color=auto' -ru a/src/stemmer/RStemmer.cpp b/src/stemmer/RStemmer.cpp
+--- a/src/stemmer/RStemmer.cpp	2026-11-16 09:03:22.000000000 -0500
++++ b/src/stemmer/RStemmer.cpp	2026-11-28 10:31:08.735101761 -0500
+@@ -18,7 +18,7 @@
+  */
+ #include <QDebug>
+ 
+-#include "stemmer/include/libstemmer.h"
++#include <libstemmer.h>
+ 
+ #include "RStemmer.h"
+ 

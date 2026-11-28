@@ -29,11 +29,23 @@ RDEPEND="dev-qt/qtsvg:6=
 	dev-qt/qt5compat:6=
 	dev-qt/qtdeclarative:6=
 	dev-qt/qtbase:6=
+	dev-libs/snowball-stemmer:=
 	media-libs/libglvnd
 	virtual/glu
 	dev-util/vulkan-headers
 	"
 DEPEND="${RDEPEND}"
+
+PATCHES=(
+	"${FILESDIR}/${P}-unbundle-stemmer.patch"
+)
+
+src_prepare() {
+	cmake_src_prepare
+	ebegin "Removing bundled libstemmer"
+	rm -r src/3rdparty/stemmer/ || die
+	eend 0
+}
 
 src_configure() {
 	local mycmakeargs=(
@@ -54,7 +66,6 @@ src_compile() {
 }
 
 src_install() {
-	# FIXME: /usr/$(get_libdir)/qcad/plugins/libqcadstemmer.so: unresolved SONAME dependency on libstemmer.so (which is in /usr/$(get_libdir))
 	dodir /usr/$(get_libdir)/${PN}
 	insinto /usr/$(get_libdir)/${PN}
 	doins -r examples fonts libraries linetypes patterns scripts themes ts plugins
