@@ -5,7 +5,7 @@ EAPI=8
 
 REALNAME="${PN}"
 REALVERSION="${PV}"
-PYTHON_COMPAT=( python3_{12..14} )
+PYTHON_COMPAT=( python3_{13..15} )
 DISTUTILS_USE_PEP517=hatchling
 
 inherit pypi distutils-r1
