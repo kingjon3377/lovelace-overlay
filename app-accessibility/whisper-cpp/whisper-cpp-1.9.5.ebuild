@@ -1,4 +1,4 @@
-# Copyright 2023-2025 Gentoo Authors
+# Copyright 2023-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -20,7 +20,7 @@ KEYWORDS="~amd64"
 IUSE="blas cuda ffmpeg hip opencl sdl2 vulkan"
 
 CDEPEND="sci-ml/ggml:=
-	sci-misc/llama-cpp:=
+	sci-ml/llama-cpp:=
 	blas? ( sci-libs/openblas )
 	cuda? ( dev-util/nvidia-cuda-toolkit:= )
 	ffmpeg? ( media-video/ffmpeg:= )
